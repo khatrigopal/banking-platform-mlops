@@ -1,0 +1,33 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandJob.schema.json
+
+type: command
+
+display_name: fraud-model-training
+
+experiment_name: banking-fraud-detection
+
+code: ./src
+
+command: >
+
+  python train.py
+
+  --input_data ${{inputs.training_data}}
+
+  --output_dir ${{outputs.model_output}}
+
+environment: azureml:fraud-training-env@latest
+
+compute: azureml:cpu-cluster
+
+inputs:
+
+  training_data:
+
+    type: uri_file
+
+outputs:
+
+  model_output:
+
+    type: uri_folder
