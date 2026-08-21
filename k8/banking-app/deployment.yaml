@@ -13,13 +13,11 @@ spec:
       app: banking-app
 
   template:
-
     metadata:
       labels:
         app: banking-app
 
     spec:
-
       containers:
 
       - name: banking-app
@@ -29,5 +27,4 @@ spec:
         imagePullPolicy: Always
 
         ports:
-
         - containerPort: 8080
