@@ -1,5 +1,3 @@
-data "azurerm_client_config" "current" {}
-
 resource "azurerm_key_vault" "kv" {
 
   name                = var.keyvault_name
@@ -15,6 +13,13 @@ resource "azurerm_key_vault" "kv" {
   purge_protection_enabled   = true
 
   soft_delete_retention_days = 7
+
+  network_acls {
+
+    default_action = "Allow"
+
+    bypass = "AzureServices"
+  }
 
   tags = local.common_tags
 }
