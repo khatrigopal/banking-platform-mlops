@@ -14,6 +14,6 @@ aml_workspace_name = "aml-banking-prod"
 
 storage_account_name = "stbankprod001"
 
-keyvault_name = "kv-banking-prod"
+keyvault_name = "kv-banking-prod-khatrig"
 
 openai_name = "aoai-bank-prod"
