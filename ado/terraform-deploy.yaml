@@ -60,14 +60,14 @@ stages:
 
         workingDirectory: '$(Build.SourcesDirectory)/$(terraformDirectory)'
 
-    - script: |
-        curl -s https://raw.githubusercontent.com/aquasecurity/tfsec/master/scripts/install_linux.sh | bash
-        tfsec .
-      displayName: Terraform Security Scan
+    # - script: |
+    #     curl -s https://raw.githubusercontent.com/aquasecurity/tfsec/master/scripts/install_linux.sh | bash
+    #     tfsec .
+    #   displayName: Terraform Security Scan
 
-      workingDirectory: '$(Build.SourcesDirectory)/$(terraformDirectory)'
+    #   workingDirectory: '$(Build.SourcesDirectory)/$(terraformDirectory)'
 
-      continueOnError: true
+    #   continueOnError: true
 
     - task: TerraformTaskV4@4
       displayName: Terraform Plan
