@@ -1,3 +1,5 @@
+# ado/terraform-deploy.yaml
+
 name: Infra-Deploy-$(Date:yyyyMMdd)-$(Rev:r)
 
 trigger: none
@@ -9,9 +11,9 @@ variables:
   terraformVersion: '1.13.3'
   terraformDirectory: 'terraform'
 
-#########################################################
+############################################################
 # Terraform Plan
-#########################################################
+############################################################
 
 stages:
 
@@ -31,18 +33,11 @@ stages:
 
     - task: TerraformInstaller@1
       displayName: Install Terraform
-
       inputs:
         terraformVersion: '$(terraformVersion)'
 
-    ##################################################
-    # Terraform Init
-    ##################################################
-
     - task: TerraformTaskV4@4
-
       displayName: Terraform Init
-
       inputs:
         provider: azurerm
         command: init
@@ -52,54 +47,29 @@ stages:
         backendServiceArm: 'azure-sp-conn'
 
         backendAzureRmResourceGroupName: 'rg-tfstate'
-
         backendAzureRmStorageAccountName: 'sttfstatekhatri001'
-
         backendAzureRmContainerName: 'tfstate'
-
         backendAzureRmKey: 'banking-prod.tfstate'
 
-    ##################################################
-    # Terraform Validate
-    ##################################################
-
     - task: TerraformTaskV4@4
-
       displayName: Terraform Validate
-
       inputs:
         provider: azurerm
         command: validate
-
         workingDirectory: '$(Build.SourcesDirectory)/$(terraformDirectory)'
 
-    ##################################################
-    # TFSec Scan
-    ##################################################
-
     - script: |
-
         curl -s https://raw.githubusercontent.com/aquasecurity/tfsec/master/scripts/install_linux.sh | bash
-
         tfsec .
-
       displayName: Terraform Security Scan
-
       workingDirectory: '$(Build.SourcesDirectory)/$(terraformDirectory)'
-
       continueOnError: true
 
-    ##################################################
-    # Terraform Plan
-    ##################################################
-
     - task: TerraformTaskV4@4
-
       displayName: Terraform Plan
 
       inputs:
         provider: azurerm
-
         command: plan
 
         workingDirectory: '$(Build.SourcesDirectory)/$(terraformDirectory)'
@@ -108,25 +78,18 @@ stages:
 
         commandOptions: '-out=tfplan -input=false'
 
-    ##################################################
-    # Publish Plan
-    ##################################################
-
     - task: PublishPipelineArtifact@1
-
       displayName: Publish Terraform Plan
 
       inputs:
-        targetPath: '$(Build.SourcesDirectory)/$(terraformDirectory)/tfplan'
-
+        targetPath: '$(Build.SourcesDirectory)/$(terraformDirectory)'
         artifact: terraform-plan
-
         publishLocation: pipeline
 
 
-#########################################################
+############################################################
 # Terraform Apply
-#########################################################
+############################################################
 
 - stage: TerraformApply
 
@@ -154,21 +117,45 @@ stages:
 
           - checkout: self
 
-          ##################################################
-          # Terraform Install
-          ##################################################
-
           - task: TerraformInstaller@1
-
             displayName: Install Terraform
 
             inputs:
               terraformVersion: '$(terraformVersion)'
 
-          ##################################################
-          # Download Plan
-          ##################################################
-
           - task: DownloadPipelineArtifact@2
+            displayName: Download Terraform Plan
 
-       
+            inputs:
+              artifact: terraform-plan
+              path: '$(Build.SourcesDirectory)/$(terraformDirectory)'
+
+          - task: TerraformTaskV4@4
+            displayName: Terraform Init
+
+            inputs:
+              provider: azurerm
+              command: init
+
+              workingDirectory: '$(Build.SourcesDirectory)/$(terraformDirectory)'
+
+              backendServiceArm: 'azure-sp-conn'
+
+              backendAzureRmResourceGroupName: 'rg-tfstate'
+              backendAzureRmStorageAccountName: 'sttfstatekhatri001'
+              backendAzureRmContainerName: 'tfstate'
+              backendAzureRmKey: 'banking-prod.tfstate'
+
+          - task: TerraformTaskV4@4
+            displayName: Terraform Apply
+
+            inputs:
+              provider: azurerm
+
+              command: apply
+
+              workingDirectory: '$(Build.SourcesDirectory)/$(terraformDirectory)'
+
+              environmentServiceNameAzureRM: 'azure-sp-conn'
+
+              
