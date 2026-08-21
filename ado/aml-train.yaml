@@ -10,11 +10,14 @@ steps:
 - checkout: self
 
 - task: AzureCLI@2
+
   displayName: Submit AML Training Job
 
   inputs:
     azureSubscription: azure-sp-conn
+
     scriptType: bash
+
     scriptLocation: inlineScript
 
     inlineScript: |
