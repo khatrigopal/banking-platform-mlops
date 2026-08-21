@@ -1,0 +1,29 @@
+name: AML-CreateEnvironment-$(Date:yyyyMMdd)-$(Rev:r)
+
+trigger: none
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+
+- checkout: self
+
+- task: AzureCLI@2
+  displayName: Create AML Environment
+
+  inputs:
+    azureSubscription: azure-sp-conn
+    scriptType: bash
+    scriptLocation: inlineScript
+
+    inlineScript: |
+
+      az extension add --name ml --yes
+
+      az configure --defaults \
+        group=rg-banking-prod \
+        workspace=aml-banking-prod
+
+      az ml environment create \
+        --file mlops/environment.yml
