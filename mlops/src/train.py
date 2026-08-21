@@ -14,7 +14,14 @@ parser.add_argument("--output_dir", type=str)
 
 args = parser.parse_args()
 
-df = pd.read_csv(args.input_data)
+input_file = os.path.join(
+    args.input_data,
+    "banking_transactions_v1.csv"
+)
+
+print(f"Reading dataset from: {input_file}")
+
+df = pd.read_csv(input_file)
 
 df = pd.get_dummies(df)
 
@@ -45,7 +52,11 @@ print(f"Accuracy = {accuracy}")
 
 os.makedirs(args.output_dir, exist_ok=True)
 
-joblib.dump(
-    model,
-    os.path.join(args.output_dir, "fraud_model.pkl")
+model_path = os.path.join(
+    args.output_dir,
+    "fraud_model.pkl"
 )
+
+joblib.dump(model, model_path)
+
+print(f"Model saved to: {model_path}")
