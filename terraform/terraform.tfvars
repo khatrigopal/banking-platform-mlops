@@ -16,4 +16,4 @@ storage_account_name = "stbankprod001"
 
 keyvault_name = "kv-banking-prod-khatrig"
 
-openai_name = "aoai-bank-prod"
+openai_name = "aoai-bank-prod-gk"
