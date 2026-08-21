@@ -18,9 +18,13 @@ environment: azureml:fraud-training-env:1
 compute: azureml:cpu-cluster
 
 inputs:
+
   training_data:
+    type: uri_folder
     path: azureml:banking-transactions-folder:1
+    mode: download
 
 outputs:
+
   model_output:
     type: uri_folder
