@@ -1,0 +1,23 @@
+output "storage_account_name" {
+  value = azurerm_storage_account.storage.name
+}
+
+output "vnet_name" {
+  value = azurerm_virtual_network.vnet.name
+}
+
+output "acr_login_server" {
+  value = azurerm_container_registry.acr.login_server
+}
+
+output "keyvault_name" {
+  value = azurerm_key_vault.kv.name
+}
+
+output "application_insights_name" {
+  value = azurerm_application_insights.appi.name
+}
+
+output "log_analytics_name" {
+  value = azurerm_log_analytics_workspace.law.name
+}
