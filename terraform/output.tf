@@ -34,6 +34,6 @@ output "aks_name" {
   value = azurerm_kubernetes_cluster.aks.name
 }
 
-output "application_gateway_ip" {
-  value = azurerm_public_ip.appgw.ip_address
-}
+// output "application_gateway_ip" {
+//   value = azurerm_public_ip.appgw.ip_address
+// }
