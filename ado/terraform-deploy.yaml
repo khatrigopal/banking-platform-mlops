@@ -1,5 +1,3 @@
-# ado/terraform-deploy.yaml
-
 name: Infra-Deploy-$(Date:yyyyMMdd)-$(Rev:r)
 
 trigger: none
@@ -33,11 +31,13 @@ stages:
 
     - task: TerraformInstaller@1
       displayName: Install Terraform
+
       inputs:
         terraformVersion: '$(terraformVersion)'
 
     - task: TerraformTaskV4@4
       displayName: Terraform Init
+
       inputs:
         provider: azurerm
         command: init
@@ -53,16 +53,20 @@ stages:
 
     - task: TerraformTaskV4@4
       displayName: Terraform Validate
+
       inputs:
         provider: azurerm
         command: validate
+
         workingDirectory: '$(Build.SourcesDirectory)/$(terraformDirectory)'
 
     - script: |
         curl -s https://raw.githubusercontent.com/aquasecurity/tfsec/master/scripts/install_linux.sh | bash
         tfsec .
       displayName: Terraform Security Scan
+
       workingDirectory: '$(Build.SourcesDirectory)/$(terraformDirectory)'
+
       continueOnError: true
 
     - task: TerraformTaskV4@4
@@ -82,10 +86,11 @@ stages:
       displayName: Publish Terraform Plan
 
       inputs:
-        targetPath: '$(Build.SourcesDirectory)/$(terraformDirectory)'
-        artifact: terraform-plan
-        publishLocation: pipeline
+        targetPath: '$(Build.SourcesDirectory)/$(terraformDirectory)/tfplan'
 
+        artifact: terraform-plan
+
+        publishLocation: pipeline
 
 ############################################################
 # Terraform Apply
@@ -127,7 +132,8 @@ stages:
             displayName: Download Terraform Plan
 
             inputs:
-              artifact: terraform-plan
+              artifact: 'terraform-plan'
+
               path: '$(Build.SourcesDirectory)/$(terraformDirectory)'
 
           - task: TerraformTaskV4@4
@@ -158,4 +164,4 @@ stages:
 
               environmentServiceNameAzureRM: 'azure-sp-conn'
 
-              
+              commandOptions: '-auto-approve'
