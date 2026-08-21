@@ -1,0 +1,33 @@
+name: AML-CreateDataAsset-$(Date:yyyyMMdd)-$(Rev:r)
+
+trigger: none
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+
+- checkout: self
+
+- task: AzureCLI@2
+
+  displayName: Create AML Data Asset
+
+  inputs:
+
+    azureSubscription: azure-sp-conn
+
+    scriptType: bash
+
+    scriptLocation: inlineScript
+
+    inlineScript: |
+
+      az extension add --name ml --yes
+
+      az configure --defaults \
+        group=rg-banking-prod \
+        workspace=aml-banking-prod
+
+      az ml data create \
+        --file mlops/create-data-asset.yml
