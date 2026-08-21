@@ -10,15 +10,11 @@ steps:
 - checkout: self
 
 - task: AzureCLI@2
-
   displayName: Create AML Data Asset
 
   inputs:
-
     azureSubscription: azure-sp-conn
-
     scriptType: bash
-
     scriptLocation: inlineScript
 
     inlineScript: |
