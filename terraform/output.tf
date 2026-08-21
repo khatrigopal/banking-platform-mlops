@@ -29,3 +29,11 @@ output "aml_workspace_name" {
 output "openai_endpoint" {
   value = azurerm_cognitive_account.openai.endpoint
 }
+
+output "aks_name" {
+  value = azurerm_kubernetes_cluster.aks.name
+}
+
+output "application_gateway_ip" {
+  value = azurerm_public_ip.appgw.ip_address
+}
