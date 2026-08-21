@@ -1,0 +1,11 @@
+$schema: https://azuremlschemas.azureedge.net/latest/data.schema.json
+
+name: banking-transactions-folder
+
+version: 1
+
+type: uri_folder
+
+description: Banking Fraud Dataset Folder
+
+path: azureml://datastores/workspaceblobstore/paths/raw-data/banking-transactions-v1/
