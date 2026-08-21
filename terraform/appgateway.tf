@@ -41,8 +41,7 @@ resource "azurerm_application_gateway" "appgw" {
 
     name = "frontend-ip"
 
-    public_ip_address_id =
-      azurerm_public_ip.appgw.id
+    public_ip_address_id = azurerm_public_ip.appgw.id
   }
 
   frontend_port {
