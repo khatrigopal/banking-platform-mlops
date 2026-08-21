@@ -5,42 +5,25 @@ trigger: none
 pool:
   vmImage: ubuntu-latest
 
-stages:
+steps:
 
-- stage: TrainModel
+- checkout: self
 
-  displayName: Train Fraud Model
+- task: AzureCLI@2
+  displayName: Submit AML Training Job
 
-  jobs:
+  inputs:
+    azureSubscription: azure-sp-conn
+    scriptType: bash
+    scriptLocation: inlineScript
 
-  - job: AMLTraining
+    inlineScript: |
 
-    displayName: Submit AML Job
+      az extension add --name ml --yes
 
-    steps:
+      az configure --defaults \
+        group=rg-banking-prod \
+        workspace=aml-banking-prod
 
-    - checkout: self
-
-    - task: AzureCLI@2
-
-      displayName: Azure Login
-
-      inputs:
-        azureSubscription: azure-sp-conn
-
-        scriptType: bash
-
-        scriptLocation: inlineScript
-
-        inlineScript: |
-
-          az extension add \
-            --name ml \
-            --yes
-
-          az configure --defaults \
-            group=rg-banking-prod \
-            workspace=aml-banking-prod
-
-          az ml job create \
-            --file mlops/aml-job.yml
+      az ml job create \
+        --file mlops/aml-job.yml
