@@ -37,3 +37,11 @@ variable "keyvault_name" {
 variable "openai_name" {
   type = string
 }
+
+variable "acr_name" {
+  type = string
+}
+
+variable "keyvault_name" {
+  type = string
+}
