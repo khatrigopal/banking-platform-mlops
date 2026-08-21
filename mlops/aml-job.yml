@@ -19,7 +19,7 @@ compute: azureml:cpu-cluster
 
 inputs:
   training_data:
-    path: azureml:banking-transactions-v1:1
+    path: azureml:banking-transactions-folder:1
 
 outputs:
   model_output:
