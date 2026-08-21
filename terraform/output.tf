@@ -18,6 +18,11 @@ output "application_insights_name" {
   value = azurerm_application_insights.appi.name
 }
 
+output "action_group_id" {
+
+  value = azurerm_monitor_action_group.ops.id
+}
+
 output "log_analytics_name" {
   value = azurerm_log_analytics_workspace.law.name
 }
