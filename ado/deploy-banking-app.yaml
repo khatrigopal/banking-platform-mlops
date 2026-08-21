@@ -1,0 +1,94 @@
+name: Deploy-BankingApp-$(Date:yyyyMMdd)-$(Rev:r)
+
+trigger: none
+
+pool:
+  vmImage: ubuntu-latest
+
+stages:
+
+- stage: DeployToAKS
+
+  displayName: Deploy Banking App
+
+  jobs:
+
+  - job: Deploy
+
+    displayName: Deploy Application
+
+    steps:
+
+    - checkout: self
+
+    ##################################################
+    # Connect To AKS
+    ##################################################
+
+    - task: AzureCLI@2
+
+      displayName: Connect To AKS
+
+      inputs:
+        azureSubscription: azure-sp-conn
+
+        scriptType: bash
+
+        scriptLocation: inlineScript
+
+        inlineScript: |
+
+          az aks get-credentials \
+            --resource-group rg-banking-prod \
+            --name aks-banking-prod \
+            --overwrite-existing
+
+          kubectl config current-context
+
+    ##################################################
+    # Deploy Banking App
+    ##################################################
+
+    - script: |
+
+        echo "===== CREATE NAMESPACE ====="
+
+        kubectl apply -f k8s/banking-app/namespace.yaml
+
+        echo "===== DEPLOYMENT ====="
+
+        kubectl apply -f k8s/banking-app/deployment.yaml
+
+        echo "===== SERVICE ====="
+
+        kubectl apply -f k8s/banking-app/service.yaml
+
+        echo "===== ROLLOUT RESTART ====="
+
+        kubectl rollout restart deployment banking-app -n banking
+
+        echo "===== WAIT FOR ROLLOUT ====="
+
+        kubectl rollout status deployment banking-app -n banking --timeout=300s
+
+      displayName: Deploy Banking App
+
+    ##################################################
+    # Verify
+    ##################################################
+
+    - script: |
+
+        echo "===== NAMESPACE ====="
+        kubectl get ns
+
+        echo "===== PODS ====="
+        kubectl get pods -n banking -o wide
+
+        echo "===== SERVICES ====="
+        kubectl get svc -n banking
+
+        echo "===== DEPLOYMENTS ====="
+        kubectl get deployment -n banking
+
+      displayName: Verify Deployment
