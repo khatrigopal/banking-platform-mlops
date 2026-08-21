@@ -17,3 +17,7 @@ storage_account_name = "stbankprod001"
 keyvault_name = "kv-banking-prod"
 
 openai_name = "aoai-bank-prod"
+
+acr_name      = "acrbankprod001"
+
+keyvault_name = "kv-banking-prod"
