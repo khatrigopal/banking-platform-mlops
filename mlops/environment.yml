@@ -1,14 +1,21 @@
+$schema: https://azuremlschemas.azureedge.net/latest/environment.schema.json
+
 name: fraud-training-env
 
-channels:
-  - conda-forge
+description: Fraud Detection Training Environment
 
-dependencies:
-  - python=3.10
-  - pip
+image: mcr.microsoft.com/azureml/openmpi4.1.0-ubuntu20.04:latest
 
-  - pip:
-      - pandas
-      - scikit-learn
-      - joblib
-      - azure-ai-ml
+conda_file:
+  channels:
+    - conda-forge
+
+  dependencies:
+    - python=3.10
+    - pip
+
+    - pip:
+        - pandas
+        - scikit-learn
+        - joblib
+        - numpy
