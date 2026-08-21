@@ -1,0 +1,16 @@
+$schema: https://azuremlschemas.azureedge.net/latest/data.schema.json
+
+name: banking-transactions-v1
+
+version: 1
+
+type: uri_file
+
+description: Banking Fraud Detection Dataset
+
+path: >
+  azureml://subscriptions/5aceb868-bc76-4739-aa88-ba18b823286d
+  /resourcegroups/rg-banking-prod
+  /workspaces/aml-banking-prod
+  /datastores/workspaceblobstore
+  /paths/raw-data/banking_transactions_v1.csv
