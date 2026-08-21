@@ -21,3 +21,11 @@ output "application_insights_name" {
 output "log_analytics_name" {
   value = azurerm_log_analytics_workspace.law.name
 }
+
+output "aml_workspace_name" {
+  value = azurerm_machine_learning_workspace.aml.name
+}
+
+output "openai_endpoint" {
+  value = azurerm_cognitive_account.openai.endpoint
+}
