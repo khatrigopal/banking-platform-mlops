@@ -9,11 +9,8 @@ experiment_name: banking-fraud-detection
 code: ./src
 
 command: >
-
   python train.py
-
   --input_data ${{inputs.training_data}}
-
   --output_dir ${{outputs.model_output}}
 
 environment: azureml:fraud-training-env:1
@@ -21,11 +18,9 @@ environment: azureml:fraud-training-env:1
 compute: azureml:cpu-cluster
 
 inputs:
-
   training_data:
     path: azureml:banking-transactions-v1:1
 
 outputs:
-
   model_output:
     type: uri_folder
