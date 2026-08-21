@@ -6,16 +6,4 @@ description: Fraud Detection Training Environment
 
 image: mcr.microsoft.com/azureml/openmpi4.1.0-ubuntu20.04:latest
 
-conda_file:
-  channels:
-    - conda-forge
-
-  dependencies:
-    - python=3.10
-    - pip
-
-    - pip:
-        - pandas
-        - scikit-learn
-        - joblib
-        - numpy
+conda_file: conda.yml
