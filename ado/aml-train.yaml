@@ -1,0 +1,46 @@
+name: AML-Train-$(Date:yyyyMMdd)-$(Rev:r)
+
+trigger: none
+
+pool:
+  vmImage: ubuntu-latest
+
+stages:
+
+- stage: TrainModel
+
+  displayName: Train Fraud Model
+
+  jobs:
+
+  - job: AMLTraining
+
+    displayName: Submit AML Job
+
+    steps:
+
+    - checkout: self
+
+    - task: AzureCLI@2
+
+      displayName: Azure Login
+
+      inputs:
+        azureSubscription: azure-sp-conn
+
+        scriptType: bash
+
+        scriptLocation: inlineScript
+
+        inlineScript: |
+
+          az extension add \
+            --name ml \
+            --yes
+
+          az configure --defaults \
+            group=rg-banking-prod \
+            workspace=aml-banking-prod
+
+          az ml job create \
+            --file mlops/aml-job.yml
