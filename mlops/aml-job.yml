@@ -6,7 +6,7 @@ display_name: fraud-model-training
 
 experiment_name: banking-fraud-detection
 
-code: ./mlops/src
+code: ./src
 
 command: >
 
