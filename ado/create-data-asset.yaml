@@ -28,6 +28,5 @@ steps:
       # az ml data create \
       #   --file mlops/create-data-asset.yml
 
-      az ml data create \
-          --file mlops/create-data-asset-folder.yml
+      az ml data create --file mlops/create-data-asset-folder.yml
 ``
