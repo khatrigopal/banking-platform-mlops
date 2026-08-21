@@ -6,14 +6,17 @@ display_name: fraud-model-training
 
 experiment_name: banking-fraud-detection
 
-code: ./src
+code: ./mlops/src
 
 command: >
+
   python train.py
+
   --input_data ${{inputs.training_data}}
+
   --output_dir ${{outputs.model_output}}
 
-environment: azureml:fraud-training-env@latest
+environment: azureml:fraud-training-env:1
 
 compute: azureml:cpu-cluster
 
