@@ -1,14 +1,9 @@
 locals {
 
-  environment = "prod"
-
-  location = "Central India"
-
-  project = "banking"
-
   common_tags = {
-    Environment = local.environment
-    Project     = local.project
+    Environment = var.environment
+    Project     = "banking-platform"
+    Owner       = "Gopal Khatri"
     ManagedBy   = "Terraform"
   }
 
