@@ -72,40 +72,40 @@ resource "azurerm_monitor_metric_alert" "aks_memory" {
   }
 }
 
-resource "azurerm_monitor_metric_alert" "aml_health" {
+// resource "azurerm_monitor_metric_alert" "aml_health" {
 
-  name                = "aml-health-alert"
+//   name                = "aml-health-alert"
 
-  resource_group_name = azurerm_resource_group.rg.name
+//   resource_group_name = azurerm_resource_group.rg.name
 
-  scopes = [
-    azurerm_machine_learning_workspace.aml.id
-  ]
+//   scopes = [
+//     azurerm_machine_learning_workspace.aml.id
+//   ]
 
-  description = "AML workspace monitoring"
+//   description = "AML workspace monitoring"
 
-  severity = 3
+//   severity = 3
 
-  frequency   = "PT5M"
+//   frequency   = "PT5M"
 
-  window_size = "PT5M"
+//   window_size = "PT5M"
 
-  criteria {
+//   criteria {
 
-    metric_namespace = "Microsoft.MachineLearningServices/workspaces"
+//     metric_namespace = "Microsoft.MachineLearningServices/workspaces"
 
-    metric_name = "Requests"
+//     metric_name = "Requests"
 
-    aggregation = "Total"
+//     aggregation = "Total"
 
-    operator = "GreaterThan"
+//     operator = "GreaterThan"
 
-    threshold = 1000
-  }
+//     threshold = 1000
+//   }
 
-  action {
+//   action {
 
-    action_group_id = azurerm_monitor_action_group.ops.id
-  }
-}
+//     action_group_id = azurerm_monitor_action_group.ops.id
+//   }
+// }
 
