@@ -25,8 +25,5 @@ steps:
         group=rg-banking-prod \
         workspace=aml-banking-prod
 
-      # az ml data create \
-      #   --file mlops/create-data-asset.yml
-
-      az ml data create --file mlops/create-data-asset-folder.yml
-``
+      az ml data create \
+        --file mlops/create-data-asset-folder.yml
